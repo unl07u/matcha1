@@ -1,0 +1,763 @@
+<!--
+  ملف: footer.html
+  الشريط السفلي لموقع  بي ماتشا
+  يحتوي على HTML وCSS وJavaScript في الملف نفسه
+-->
+
+<style>
+  :root {
+    --footer-green-dark: #173b2d;
+    --footer-green: #2f6048;
+    --footer-green-light: #78977d;
+    --footer-beige: #f3ecde;
+    --footer-white: #ffffff;
+    --footer-text-light: #dbe7de;
+    --footer-accent: #d6c6a7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .site-footer {
+    position: relative;
+    margin-top: 90px;
+    color: var(--footer-white);
+    background:
+      radial-gradient(
+        circle at 10% 10%,
+        rgba(120, 151, 125, 0.22),
+        transparent 34%
+      ),
+      linear-gradient(
+        145deg,
+        #102c21,
+        var(--footer-green-dark) 55%,
+        #214936
+      );
+    overflow: hidden;
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: -70px;
+    left: -70px;
+    width: 220px;
+    height: 220px;
+    border: 40px solid rgba(255, 255, 255, 0.025);
+    border-radius: 50%;
+  }
+
+  .site-footer::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: -100px;
+    width: 260px;
+    height: 260px;
+    border: 55px solid rgba(255, 255, 255, 0.025);
+    border-radius: 50%;
+  }
+
+  .footer-newsletter {
+    position: relative;
+    z-index: 2;
+    width: min(1080px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 34px;
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 470px);
+    align-items: center;
+    gap: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 26px;
+    color: var(--footer-green-dark);
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.97),
+        rgba(243, 236, 222, 0.97)
+      );
+    box-shadow: 0 25px 60px rgba(9, 32, 22, 0.28);
+    transform: translateY(-45px);
+  }
+
+  .footer-newsletter-content h2 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    line-height: 1.4;
+  }
+
+  .footer-newsletter-content p {
+    margin: 0;
+    color: #5d6f65;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .footer-newsletter-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px;
+    border: 1px solid rgba(47, 96, 72, 0.15);
+    border-radius: 18px;
+    background: var(--footer-white);
+    box-shadow: 0 8px 25px rgba(23, 59, 45, 0.08);
+  }
+
+  .footer-newsletter-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 14px;
+    border: 0;
+    outline: none;
+    color: var(--footer-green-dark);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .footer-newsletter-form input::placeholder {
+    color: #8c9a92;
+  }
+
+  .footer-newsletter-form button {
+    flex-shrink: 0;
+    padding: 13px 19px;
+    border: 0;
+    border-radius: 13px;
+    color: var(--footer-white);
+    background: var(--footer-green);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .footer-newsletter-form button:hover,
+  .footer-newsletter-form button:focus-visible {
+    background: var(--footer-green-dark);
+    box-shadow: 0 8px 20px rgba(23, 59, 45, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .footer-form-message {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 6px;
+    margin: 0;
+    color: var(--footer-green-dark);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .footer-form-message.error {
+    color: #a53a32;
+  }
+
+  .footer-container {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, calc(100% - 32px));
+    margin: -5px auto 0;
+    padding: 15px 0 45px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.8fr 0.8fr 1fr;
+    gap: 55px;
+  }
+
+  .footer-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    color: var(--footer-white);
+    text-decoration: none;
+  }
+
+  .footer-brand-icon {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-brand-icon::before {
+    content: "";
+    width: 22px;
+    height: 30px;
+    border: 2px solid var(--footer-white);
+    border-radius: 50% 10px 50% 10px;
+    transform: rotate(-35deg);
+  }
+
+  .footer-brand-icon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 24px;
+    background: var(--footer-white);
+    transform: rotate(-35deg);
+  }
+
+  .footer-brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .footer-brand-name strong {
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .footer-brand-name small {
+    color: var(--footer-accent);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .footer-description {
+    max-width: 340px;
+    margin: 0 0 22px;
+    color: var(--footer-text-light);
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .footer-social a {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    color: var(--footer-white);
+    background: rgba(255, 255, 255, 0.07);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    transition:
+      transform 0.25s ease,
+      color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .footer-social a:hover,
+  .footer-social a:focus-visible {
+    color: var(--footer-green-dark);
+    background: var(--footer-beige);
+    transform: translateY(-3px);
+  }
+
+  .footer-column h3 {
+    position: relative;
+    margin: 8px 0 22px;
+    padding-bottom: 10px;
+    color: var(--footer-white);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .footer-column h3::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30px;
+    height: 2px;
+    border-radius: 10px;
+    background: var(--footer-accent);
+  }
+
+  .footer-links,
+  .footer-contact-list {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 11px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--footer-text-light);
+    text-decoration: none;
+    font-size: 13px;
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .footer-links a::before {
+    content: "←";
+    color: var(--footer-accent);
+    font-size: 11px;
+    transition: transform 0.25s ease;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    color: var(--footer-white);
+    transform: translateX(-3px);
+  }
+
+  .footer-links a:hover::before {
+    transform: translateX(-3px);
+  }
+
+  .footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--footer-text-light);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .footer-contact-icon {
+    min-width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--footer-white);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .footer-contact-icon svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .footer-contact-list a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .footer-contact-list a:hover {
+    color: var(--footer-white);
+  }
+
+  .footer-bottom {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .footer-bottom-container {
+    width: min(1180px, calc(100% - 32px));
+    min-height: 72px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+  }
+
+  .footer-bottom-container p {
+    margin: 0;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .footer-legal-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .footer-legal-links a:hover {
+    color: var(--footer-white);
+  }
+
+  .footer-scroll-top {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 900;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    color: var(--footer-white);
+    background: var(--footer-green);
+    box-shadow: 0 10px 25px rgba(23, 59, 45, 0.28);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .footer-scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .footer-scroll-top:hover,
+  .footer-scroll-top:focus-visible {
+    background: var(--footer-green-dark);
+    transform: translateY(-3px);
+  }
+
+  .footer-scroll-top svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 950px) {
+    .footer-newsletter {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .site-footer {
+      margin-top: 70px;
+    }
+
+    .footer-newsletter {
+      width: min(100% - 20px, 1080px);
+      padding: 24px 18px 32px;
+      gap: 22px;
+      transform: translateY(-35px);
+    }
+
+    .footer-newsletter-form {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .footer-newsletter-form button {
+      width: 100%;
+    }
+
+    .footer-form-message {
+      top: calc(100% + 7px);
+    }
+
+    .footer-container {
+      width: min(100% - 24px, 1180px);
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 33px;
+    }
+
+    .footer-bottom-container {
+      width: min(100% - 24px, 1180px);
+      padding: 20px 0;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .footer-legal-links {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-scroll-top {
+      left: 14px;
+      bottom: 14px;
+    }
+  }
+</style>
+
+<footer class="site-footer" id="contact">
+  <section class="footer-newsletter" aria-labelledby="newsletterTitle">
+    <div class="footer-newsletter-content">
+      <h2 id="newsletterTitle">لحظات ماتشا ألطف في بريدك</h2>
+      <p>
+        اشتركي لتصلك أحدث المنتجات والعروض والوصفات المختارة من  بي ماتشا.
+      </p>
+    </div>
+
+    <form class="footer-newsletter-form" id="footerNewsletterForm" novalidate>
+      <label for="footerNewsletterEmail" class="visually-hidden">
+        البريد الإلكتروني
+      </label>
+
+      <input
+        type="email"
+        id="footerNewsletterEmail"
+        name="email"
+        placeholder="أدخلي بريدك الإلكتروني"
+        maxlength="150"
+        autocomplete="email"
+        required
+      >
+
+      <button type="submit">اشتركي الآن</button>
+
+      <p
+        class="footer-form-message"
+        id="footerFormMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+    </form>
+  </section>
+
+  <div class="footer-container">
+    <div class="footer-grid">
+      <section class="footer-brand">
+        <a
+          class="footer-brand-logo"
+          href="index.html"
+          aria-label=" بي ماتشا"
+        >
+          <span class="footer-brand-icon" aria-hidden="true"></span>
+
+          <span class="footer-brand-name">
+            <strong> بي ماتشا</strong>
+            <small>CLOUDY MATCHA</small>
+          </span>
+        </a>
+
+        <p class="footer-description">
+          نختار لك أجود أنواع الماتشا وأدوات تحضيرها، لتصنعي كوبك اليومي
+          بطقوس هادئة ونكهة غنية وجودة تستحقها لحظتك.
+        </p>
+
+        <div class="footer-social" aria-label="حسابات التواصل الاجتماعي">
+          <a href="#" aria-label="إنستغرام" title="إنستغرام">IG</a>
+          <a href="#" aria-label="تيك توك" title="تيك توك">TK</a>
+          <a href="#" aria-label="سناب شات" title="سناب شات">SC</a>
+          <a href="#" aria-label="إكس" title="إكس">X</a>
+        </div>
+      </section>
+
+      <section class="footer-column">
+        <h3>روابط سريعة</h3>
+
+        <ul class="footer-links">
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#products">منتجاتنا</a></li>
+          <li><a href="#categories">الأقسام</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#benefits">فوائد الماتشا</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-column">
+        <h3>خدمة العملاء</h3>
+
+        <ul class="footer-links">
+          <li><a href="#">سياسة الشحن</a></li>
+          <li><a href="#">الاستبدال والاسترجاع</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">طرق الدفع</a></li>
+          <li><a href="#">تتبع الطلب</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-column">
+        <h3>تواصلي معنا</h3>
+
+        <ul class="footer-contact-list">
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v16H4z"></path>
+                <path d="m4 7 8 6 8-6"></path>
+              </svg>
+            </span>
+
+            <a href="mailto:hello@cloudymatcha.com">
+              hello@cloudymatcha.com
+            </a>
+          </li>
+
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M6.5 3h3l1.5 4-2 1.5c1.3 2.8 3.2 4.7 6 6l1.5-2 4 1.5v3c0 2-1.5 3.5-3.5 3.5C9.5 20.5 3.5 14.5 3.5 7A4 4 0 0 1 6.5 3z"></path>
+              </svg>
+            </span>
+
+            <a href="tel:+966500000000" dir="ltr">
+              +966 50 000 0000
+            </a>
+          </li>
+
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"></path>
+                <circle cx="12" cy="9" r="2.3"></circle>
+              </svg>
+            </span>
+
+            <span>المملكة العربية السعودية</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-container">
+      <p>
+        جميع الحقوق محفوظة ©
+        <span id="footerCurrentYear"></span>
+         بي ماتشا
+      </p>
+
+      <div class="footer-legal-links">
+        <a href="#">الشروط والأحكام</a>
+        <a href="#">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </div>
+
+  <button
+    class="footer-scroll-top"
+    id="footerScrollTop"
+    type="button"
+    aria-label="العودة إلى أعلى الصفحة"
+    title="العودة إلى الأعلى"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 15 6-6 6 6"></path>
+    </svg>
+  </button>
+</footer>
+
+<script>
+  (() => {
+    "use strict";
+
+    const currentYear = document.getElementById("footerCurrentYear");
+    const newsletterForm = document.getElementById("footerNewsletterForm");
+    const newsletterEmail = document.getElementById(
+      "footerNewsletterEmail"
+    );
+    const formMessage = document.getElementById("footerFormMessage");
+    const scrollTopButton = document.getElementById("footerScrollTop");
+
+    if (currentYear) {
+      currentYear.textContent = new Date().getFullYear();
+    }
+
+    function isValidEmail(email) {
+      const normalizedEmail = email.trim();
+
+      if (
+        normalizedEmail.length < 5 ||
+        normalizedEmail.length > 150
+      ) {
+        return false;
+      }
+
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(normalizedEmail);
+    }
+
+    if (newsletterForm && newsletterEmail && formMessage) {
+      newsletterForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const emailValue = newsletterEmail.value.trim();
+
+        formMessage.classList.remove("error");
+
+        if (!isValidEmail(emailValue)) {
+          formMessage.textContent =
+            "يرجى إدخال بريد إلكتروني صحيح.";
+          formMessage.classList.add("error");
+          newsletterEmail.focus();
+          return;
+        }
+
+        /*
+          عند ربط النموذج بخادم حقيقي:
+          - استخدمي HTTPS فقط.
+          - أعيدي التحقق من البريد في الخادم.
+          - أضيفي حماية CSRF وتحديد معدل الطلبات.
+        */
+
+        formMessage.textContent =
+          "شكرًا لك، تم تسجيل بريدك بنجاح.";
+        newsletterForm.reset();
+      });
+    }
+
+    function updateScrollButtonVisibility() {
+      if (!scrollTopButton) return;
+
+      scrollTopButton.classList.toggle(
+        "visible",
+        window.scrollY > 450
+      );
+    }
+
+    if (scrollTopButton) {
+      scrollTopButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener(
+        "scroll",
+        updateScrollButtonVisibility,
+        { passive: true }
+      );
+
+      updateScrollButtonVisibility();
+    }
+  })();
+</script>

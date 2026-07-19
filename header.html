@@ -1,0 +1,1043 @@
+
+<!--
+  اسم الملف: header.html
+  المسار:
+  C:\Users\HP\matcha1\header.html
+-->
+
+<style>
+  :root {
+    --header-green-dark: #173b2d;
+    --header-green: #2f6048;
+    --header-green-light: #6f9275;
+    --header-beige: #f3ecde;
+    --header-white: #ffffff;
+    --header-text: #24372e;
+    --header-danger: #bd6f50;
+
+    --header-border: rgba(255, 255, 255, 0.65);
+    --header-shadow: 0 18px 50px rgba(23, 59, 45, 0.14);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .site-header-shell {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 14px 16px 0;
+    pointer-events: none;
+  }
+
+  .site-header {
+    position: relative;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--header-border);
+    border-radius: 30px;
+    color: var(--header-text);
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.76),
+        rgba(255, 255, 255, 0.44)
+      );
+    box-shadow: var(--header-shadow);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    pointer-events: auto;
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at 12% 0%,
+        rgba(255, 255, 255, 0.8),
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 88% 100%,
+        rgba(111, 146, 117, 0.14),
+        transparent 36%
+      );
+    pointer-events: none;
+  }
+
+  .site-header.scrolled {
+    border-color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 55px rgba(23, 59, 45, 0.2);
+    transform: translateY(2px);
+  }
+
+  .header-announcement {
+    position: relative;
+    z-index: 1;
+    padding: 7px 20px;
+    color: var(--header-white);
+    text-align: center;
+    background:
+      linear-gradient(
+        90deg,
+        var(--header-green-dark),
+        var(--header-green),
+        var(--header-green-dark)
+      );
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.8;
+  }
+
+  .header-container {
+    position: relative;
+    z-index: 2;
+    min-height: 78px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* الشعار */
+
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: var(--header-green-dark);
+    text-decoration: none;
+  }
+
+  .header-logo-icon {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    padding: 3px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background:
+      linear-gradient(
+        145deg,
+        var(--header-white),
+        rgba(220, 232, 220, 0.75)
+      );
+    box-shadow:
+      0 10px 26px rgba(23, 59, 45, 0.24),
+      0 0 0 4px rgba(47, 96, 72, 0.08);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .header-logo-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    background: var(--header-beige);
+    transition: transform 0.35s ease;
+  }
+
+  .header-logo:hover .header-logo-icon,
+  .header-logo:focus-visible .header-logo-icon {
+    transform: translateY(-2px) rotate(-2deg);
+    box-shadow:
+      0 14px 32px rgba(23, 59, 45, 0.3),
+      0 0 0 5px rgba(47, 96, 72, 0.12);
+  }
+
+  .header-logo:hover .header-logo-image,
+  .header-logo:focus-visible .header-logo-image {
+    transform: scale(1.07);
+  }
+
+  .header-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .header-logo-title {
+    color: var(--header-green-dark);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+
+  .header-logo-subtitle {
+    color: var(--header-green-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+  }
+
+  /* قائمة الكمبيوتر */
+
+  .header-navigation {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .header-menu {
+    margin: 0;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.34);
+    list-style: none;
+  }
+
+  .header-menu a {
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .header-menu a:hover,
+  .header-menu a:focus-visible {
+    color: var(--header-green-dark);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 7px 18px rgba(23, 59, 45, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .header-menu a.active,
+  body[data-page="home"] .header-menu a[data-page="home"],
+  body[data-page="products"] .header-menu a[data-page="products"],
+  body[data-page="categories"] .header-menu a[data-page="categories"],
+  body[data-page="about"] .header-menu a[data-page="about"],
+  body[data-page="benefits"] .header-menu a[data-page="benefits"],
+  body[data-page="contact"] .header-menu a[data-page="contact"] {
+    color: var(--header-white);
+    background:
+      linear-gradient(
+        135deg,
+        var(--header-green),
+        var(--header-green-dark)
+      );
+    box-shadow: 0 8px 20px rgba(23, 59, 45, 0.22);
+  }
+
+  /* أزرار الشريط */
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .header-icon-button {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    color: var(--header-green-dark);
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: 0 7px 18px rgba(23, 59, 45, 0.08);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      transform 0.25s ease,
+      color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .header-icon-button:hover,
+  .header-icon-button:focus-visible {
+    color: var(--header-white);
+    background: var(--header-green);
+    box-shadow: 0 10px 24px rgba(47, 96, 72, 0.24);
+    transform: translateY(-2px);
+  }
+
+  .header-icon-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .header-cart-count {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    color: var(--header-white);
+    background: var(--header-danger);
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  /* زر البرجر */
+
+  .header-menu-button {
+    display: none;
+  }
+
+  .burger-lines {
+    position: relative;
+    width: 20px;
+    height: 16px;
+    display: block;
+  }
+
+  .burger-lines span {
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transition:
+      top 0.25s ease,
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .burger-lines span:nth-child(1) {
+    top: 0;
+  }
+
+  .burger-lines span:nth-child(2) {
+    top: 7px;
+  }
+
+  .burger-lines span:nth-child(3) {
+    top: 14px;
+  }
+
+  .header-menu-button.is-open .burger-lines span:nth-child(1) {
+    top: 7px;
+    transform: rotate(45deg);
+  }
+
+  .header-menu-button.is-open .burger-lines span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header-menu-button.is-open .burger-lines span:nth-child(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+  }
+
+  /* قائمة الجوال */
+
+  .header-mobile-panel {
+    position: relative;
+    z-index: 3;
+    max-height: 0;
+    margin: 0 14px;
+    padding-bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      max-height 0.4s ease,
+      opacity 0.25s ease,
+      padding 0.35s ease,
+      visibility 0.25s ease,
+      transform 0.3s ease;
+  }
+
+  .header-mobile-panel.open {
+    max-height: 560px;
+    padding-bottom: 14px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .header-mobile-menu {
+    margin: 0;
+    padding: 9px;
+    display: grid;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    border-radius: 21px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 18px 35px rgba(23, 59, 45, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    list-style: none;
+  }
+
+  .header-mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    color: var(--header-text);
+    background: rgba(255, 255, 255, 0.52);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .header-mobile-menu a:hover,
+  .header-mobile-menu a:focus-visible,
+  .header-mobile-menu a.active,
+  body[data-page="home"] .header-mobile-menu a[data-page="home"],
+  body[data-page="products"] .header-mobile-menu a[data-page="products"],
+  body[data-page="categories"] .header-mobile-menu a[data-page="categories"],
+  body[data-page="about"] .header-mobile-menu a[data-page="about"],
+  body[data-page="benefits"] .header-mobile-menu a[data-page="benefits"],
+  body[data-page="contact"] .header-mobile-menu a[data-page="contact"] {
+    color: var(--header-white);
+    background:
+      linear-gradient(
+        135deg,
+        var(--header-green),
+        var(--header-green-dark)
+      );
+    transform: translateX(-3px);
+  }
+
+  /* الأجهزة اللوحية والجوال */
+
+  @media (max-width: 1000px) {
+    .header-navigation {
+      display: none;
+    }
+
+    .header-menu-button {
+      display: inline-grid;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .site-header-shell {
+      padding: 8px 8px 0;
+    }
+
+    .site-header {
+      border-radius: 23px;
+    }
+
+    .header-announcement {
+      padding: 6px 10px;
+      font-size: 10px;
+    }
+
+    .header-container {
+      min-height: 68px;
+      padding-inline: 12px;
+      gap: 9px;
+    }
+
+    .header-logo {
+      gap: 8px;
+    }
+
+    .header-logo-icon {
+      width: 46px;
+      height: 46px;
+      flex-basis: 46px;
+      padding: 2px;
+    }
+
+    .header-logo-title {
+      font-size: 16px;
+    }
+
+    .header-logo-subtitle {
+      font-size: 7px;
+      letter-spacing: 1.2px;
+    }
+
+    .header-icon-button {
+      width: 38px;
+      height: 38px;
+    }
+
+    .header-account-button {
+      display: none;
+    }
+
+    .header-mobile-panel {
+      margin-inline: 8px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .header-logo-title {
+      font-size: 14px;
+    }
+
+    .header-logo-subtitle {
+      display: none;
+    }
+
+    .header-actions {
+      gap: 5px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .header-logo-text {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .header-menu a,
+    .header-icon-button,
+    .burger-lines span,
+    .header-mobile-panel,
+    .header-mobile-menu a {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="site-header-shell">
+  <header
+    class="site-header"
+    id="siteHeader"
+  >
+    <div class="header-announcement">
+      شحن مجاني للطلبات التي تزيد قيمتها عن
+      250 ر.س داخل المملكة
+    </div>
+
+    <div class="header-container">
+      <a
+        class="header-logo"
+        href="index.html"
+        aria-label="الانتقال إلى الصفحة الرئيسية"
+      >
+        <span class="header-logo-icon">
+          <img
+            class="header-logo-image"
+            src="media/screenshot-2025-01-21-150406.webp"
+            alt="شعار بي ماتشا"
+            width="56"
+            height="56"
+            loading="eager"
+            decoding="async"
+            onerror="
+              this.style.display='none';
+              this.parentElement.style.background=
+              'linear-gradient(145deg,#6f9275,#173b2d)';
+            "
+          >
+        </span>
+
+        <span class="header-logo-text">
+          <span class="header-logo-title">
+            بي ماتشا
+          </span>
+
+          <span class="header-logo-subtitle">
+            CLOUDY MATCHA
+          </span>
+        </span>
+      </a>
+
+      <nav
+        class="header-navigation"
+        aria-label="القائمة الرئيسية"
+      >
+        <ul class="header-menu">
+          <li>
+            <a
+              data-page="home"
+              href="index.html#home"
+            >
+              الرئيسية
+            </a>
+          </li>
+
+          <li>
+            <a
+              data-page="products"
+              href="index.html#products"
+            >
+              منتجاتنا
+            </a>
+          </li>
+
+          <li>
+            <a
+              data-page="categories"
+              href="index.html#categories"
+            >
+              الأقسام
+            </a>
+          </li>
+
+          <li>
+            <a
+              data-page="about"
+              href="index.html#about"
+            >
+              قصتنا
+            </a>
+          </li>
+
+          <li>
+            <a
+              data-page="benefits"
+              href="index.html#benefits"
+            >
+              فوائد الماتشا
+            </a>
+          </li>
+
+          <li>
+            <a
+              data-page="contact"
+              href="contact.html"
+            >
+              اتصل بنا
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="header-icon-button header-account-button"
+          type="button"
+          aria-label="حسابي"
+          title="حسابي"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="8"
+              r="4"
+            ></circle>
+
+            <path
+              d="M4.5 21c.6-4.2 3.1-6.5 7.5-6.5s6.9 2.3 7.5 6.5"
+            ></path>
+          </svg>
+        </button>
+
+        <a
+          class="header-icon-button"
+          href="index.html#products"
+          aria-label="سلة التسوق"
+          title="سلة التسوق"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 7H6"
+            ></path>
+
+            <circle
+              cx="10"
+              cy="20"
+              r="1"
+            ></circle>
+
+            <circle
+              cx="18"
+              cy="20"
+              r="1"
+            ></circle>
+          </svg>
+
+          <span
+            class="header-cart-count"
+            id="headerCartCount"
+          >
+            0
+          </span>
+        </a>
+
+        <button
+          class="header-icon-button header-menu-button"
+          id="headerMenuButton"
+          type="button"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="headerMobilePanel"
+          onclick="
+            window.toggleMatchaMobileMenu
+              ? window.toggleMatchaMobileMenu()
+              : (
+                  document
+                    .getElementById('headerMobilePanel')
+                    .classList.toggle('open'),
+                  this.classList.toggle('is-open')
+                );
+          "
+        >
+          <span
+            class="burger-lines"
+            aria-hidden="true"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav
+      class="header-mobile-panel"
+      id="headerMobilePanel"
+      aria-label="قائمة الجوال"
+      aria-hidden="true"
+    >
+      <ul class="header-mobile-menu">
+        <li>
+          <a
+            data-page="home"
+            href="index.html#home"
+            onclick="
+              window.closeMatchaMobileMenu
+                ? window.closeMatchaMobileMenu()
+                : document
+                    .getElementById('headerMobilePanel')
+                    .classList.remove('open');
+            "
+          >
+            الرئيسية
+          </a>
+        </li>
+
+        <li>
+          <a
+            data-page="products"
+            href="index.html#products"
+            onclick="
+              window.closeMatchaMobileMenu
+                ? window.closeMatchaMobileMenu()
+                : document
+                    .getElementById('headerMobilePanel')
+                    .classList.remove('open');
+            "
+          >
+            منتجاتنا
+          </a>
+        </li>
+
+        <li>
+          <a
+            data-page="categories"
+            href="index.html#categories"
+            onclick="
+              window.closeMatchaMobileMenu
+                ? window.closeMatchaMobileMenu()
+                : document
+                    .getElementById('headerMobilePanel')
+                    .classList.remove('open');
+            "
+          >
+            الأقسام
+          </a>
+        </li>
+
+        <li>
+          <a
+            data-page="about"
+            href="index.html#about"
+            onclick="
+              window.closeMatchaMobileMenu
+                ? window.closeMatchaMobileMenu()
+                : document
+                    .getElementById('headerMobilePanel')
+                    .classList.remove('open');
+            "
+          >
+            قصتنا
+          </a>
+        </li>
+
+        <li>
+          <a
+            data-page="benefits"
+            href="index.html#benefits"
+            onclick="
+              window.closeMatchaMobileMenu
+                ? window.closeMatchaMobileMenu()
+                : document
+                    .getElementById('headerMobilePanel')
+                    .classList.remove('open');
+            "
+          >
+            فوائد الماتشا
+          </a>
+        </li>
+
+        <li>
+          <a
+            data-page="contact"
+            href="contact.html"
+            onclick="
+              window.closeMatchaMobileMenu
+                ? window.closeMatchaMobileMenu()
+                : document
+                    .getElementById('headerMobilePanel')
+                    .classList.remove('open');
+            "
+          >
+            اتصل بنا
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<script>
+  (() => {
+    "use strict";
+
+    function getHeaderElements() {
+      return {
+        siteHeader:
+          document.getElementById("siteHeader"),
+
+        menuButton:
+          document.getElementById(
+            "headerMenuButton"
+          ),
+
+        mobilePanel:
+          document.getElementById(
+            "headerMobilePanel"
+          )
+      };
+    }
+
+    window.closeMatchaMobileMenu =
+      function closeMatchaMobileMenu() {
+        const {
+          menuButton,
+          mobilePanel
+        } = getHeaderElements();
+
+        if (!menuButton || !mobilePanel) {
+          return;
+        }
+
+        mobilePanel.classList.remove("open");
+        menuButton.classList.remove("is-open");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        menuButton.setAttribute(
+          "aria-label",
+          "فتح القائمة"
+        );
+
+        mobilePanel.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+      };
+
+    window.toggleMatchaMobileMenu =
+      function toggleMatchaMobileMenu() {
+        const {
+          menuButton,
+          mobilePanel
+        } = getHeaderElements();
+
+        if (!menuButton || !mobilePanel) {
+          return;
+        }
+
+        const isOpen =
+          mobilePanel.classList.toggle("open");
+
+        menuButton.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen
+            ? "إغلاق القائمة"
+            : "فتح القائمة"
+        );
+
+        mobilePanel.setAttribute(
+          "aria-hidden",
+          String(!isOpen)
+        );
+      };
+
+    function initializeMatchaHeader() {
+      const {
+        siteHeader,
+        menuButton,
+        mobilePanel
+      } = getHeaderElements();
+
+      if (
+        !siteHeader ||
+        !menuButton ||
+        !mobilePanel
+      ) {
+        return;
+      }
+
+      const currentFile =
+        window.location.pathname
+          .split("/")
+          .pop()
+          .toLowerCase();
+
+      const activePage =
+        currentFile === "contact.html"
+          ? "contact"
+          : "home";
+
+      document
+        .querySelectorAll(
+          "#siteHeader [data-page]"
+        )
+        .forEach((link) => {
+          const isActive =
+            link.dataset.page === activePage;
+
+          link.classList.toggle(
+            "active",
+            isActive
+          );
+
+          if (isActive) {
+            link.setAttribute(
+              "aria-current",
+              "page"
+            );
+          } else {
+            link.removeAttribute(
+              "aria-current"
+            );
+          }
+        });
+
+      function updateHeaderOnScroll() {
+        siteHeader.classList.toggle(
+          "scrolled",
+          window.scrollY > 30
+        );
+      }
+
+      window.addEventListener(
+        "scroll",
+        updateHeaderOnScroll,
+        {
+          passive: true
+        }
+      );
+
+      window.addEventListener(
+        "resize",
+        () => {
+          if (window.innerWidth > 1000) {
+            window.closeMatchaMobileMenu();
+          }
+        }
+      );
+
+      document.addEventListener(
+        "click",
+        (event) => {
+          if (
+            mobilePanel.classList.contains("open") &&
+            !siteHeader.contains(event.target)
+          ) {
+            window.closeMatchaMobileMenu();
+          }
+        }
+      );
+
+      document.addEventListener(
+        "keydown",
+        (event) => {
+          if (event.key === "Escape") {
+            window.closeMatchaMobileMenu();
+          }
+        }
+      );
+
+      updateHeaderOnScroll();
+    }
+
+    initializeMatchaHeader();
+  })();
+</script>
+
